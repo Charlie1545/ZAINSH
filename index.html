@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2c0713" />
+  <meta name="description" content="A romantic love letter and heartfelt surprise crafted especially for Kashish." />
+  <title>For Kashish ❤️ — A Story Written From My Heart</title>
+
+  <!-- Google Fonts: Editorial Cinema, Handwritten Script & Warm Literary Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- Ambient Background Canvas: Fireflies, Floating Hearts & Falling Rose Petals -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Royalty-Free Background Audio (Debussy: Clair de Lune, Wikimedia Commons) + Web Audio Synth Fallback -->
+  <audio id="bg-music" loop preload="none" crossorigin="anonymous">
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg"
+      type="audio/ogg"
+    />
+  </audio>
+
+  <!-- Scroll Progress Filament & Romantic Floating Navigation -->
+  <div id="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar"></span>
+  </div>
+
+  <header id="story-chrome" class="story-chrome" aria-label="Story navigation and music controls">
+    <a href="#special-person" class="brand-mark" aria-label="For Kashish">
+      <span class="brand-heart" aria-hidden="true">❤️</span>
+      <span class="brand-name">For Kashish</span>
+    </a>
+
+    <nav class="chapter-nav" aria-label="Love story chapters">
+      <a href="#special-person" class="nav-link" data-section="special-person">You</a>
+      <a href="#reasons" class="nav-link" data-section="reasons">Six Reasons</a>
+      <a href="#shayari" class="nav-link" data-section="shayari">Shayari</a>
+      <a href="#letter" class="nav-link" data-section="letter">Letter</a>
+      <a href="#future" class="nav-link" data-section="future">Our Future</a>
+      <a href="#proposal" class="nav-link nav-link--highlight" data-section="proposal">The Question</a>
+    </nav>
+
+    <div class="chrome-actions">
+      <button
+        id="music-toggle"
+        class="music-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle romantic background music"
+        title="Mute or unmute music"
+      >
+        <span class="music-waves" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="music-label">Music On</span>
+      </button>
+
+      <button
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open chapter menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Chapter Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <nav class="mobile-drawer-nav" aria-label="Mobile chapters">
+      <a href="#special-person" class="mobile-nav-link">I · My Favourite Person</a>
+      <a href="#reasons" class="mobile-nav-link">II · Six Reasons</a>
+      <a href="#shayari" class="mobile-nav-link">III · Romantic Shayari</a>
+      <a href="#letter" class="mobile-nav-link">IV · Letter From My Heart</a>
+      <a href="#future" class="mobile-nav-link">V · Our Future Together</a>
+      <a href="#proposal" class="mobile-nav-link">VI · The Grand Proposal ❤️</a>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       2. OPENING SCREEN – A SPECIAL SURPRISE
+       ========================================================= -->
+  <section id="opening-screen" class="opening-screen" aria-label="Special surprise opening">
+    <div class="opening-backdrop" aria-hidden="true">
+      <img
+        src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1800&q=80"
+        data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=80"
+        alt=""
+        class="opening-bg-img"
+      />
+      <div class="opening-scrim"></div>
+      <div class="opening-halo"></div>
+    </div>
+
+    <div class="opening-content">
+      <div class="opening-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-star">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <h1 class="opening-title">Hey Kashish... ❤️</h1>
+      <p class="opening-subtitle">Someone has something special to tell you...</p>
+
+      <!-- Glowing Animated Envelope with Heart Seal -->
+      <div
+        id="envelope-trigger"
+        class="envelope-stage"
+        role="button"
+        tabindex="0"
+        aria-label="Glowing sealed love letter envelope for Kashish. Activate to open your surprise."
+      >
+        <div class="envelope-glow" aria-hidden="true"></div>
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Rising Inner Note -->
+          <div class="envelope-letter">
+            <span class="envelope-letter-flourish" aria-hidden="true">✦</span>
+            <p class="envelope-letter-script">My Dearest Kashish,</p>
+            <p class="envelope-letter-line">Every word inside is from my heart...</p>
+            <span class="envelope-letter-heart" aria-hidden="true">❤️</span>
+          </div>
+
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Embossed Heart Wax Seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 80 80" class="wax-seal-svg">
+              <defs>
+                <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e24d6d" />
+                  <stop offset="55%" stop-color="#9e1b3b" />
+                  <stop offset="100%" stop-color="#5c0b20" />
+                </radialGradient>
+                <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fae6b8" />
+                  <stop offset="50%" stop-color="#d4a758" />
+                  <stop offset="100%" stop-color="#fbe6bd" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M40 4 C46 5,50 2,56 5 C63 8,69 10,72 17 C76 23,78 29,76 36 C78 44,75 51,70 57 C66 64,61 70,53 73 C46 77,39 77,32 74 C24 72,17 67,13 60 C7 54,4 46,6 38 C4 30,7 22,12 16 C16 9,23 5,31 5 C35 3,37 4,40 4 Z"
+                fill="url(#waxGrad)"
+                stroke="url(#goldRim)"
+                stroke-width="1.5"
+              />
+              <circle cx="40" cy="40" r="26" fill="none" stroke="rgba(250,230,184,0.45)" stroke-width="1" />
+              <path
+                d="M40 53.5 C40 53.5 25 43.2 25 33.4 C25 28.5 28.8 25 33.3 25 C36.2 25 38.7 26.6 40 29 C41.3 26.6 43.8 25 46.7 25 C51.2 25 55 28.5 55 33.4 C55 43.2 40 53.5 40 53.5 Z"
+                fill="url(#goldRim)"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-surprise-btn" class="btn-surprise" type="button">
+        <span class="btn-surprise-glow" aria-hidden="true"></span>
+        <span class="btn-surprise-text">Open Your Surprise 💌</span>
+      </button>
+
+      <p class="opening-hint">Sound turns on softly when you open your envelope</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN STORY FLOW
+       ========================================================= -->
+  <main id="love-story" class="love-story" hidden>
+    <!-- 3. SECTION – YOU ARE MY FAVOURITE PERSON -->
+    <section id="special-person" class="section-special" aria-labelledby="heading-special">
+      <div class="floating-hearts-layer" aria-hidden="true">
+        <span class="float-heart fh-1">♥</span>
+        <span class="float-heart fh-2">♥</span>
+        <span class="float-heart fh-3">♥</span>
+        <span class="float-heart fh-4">♥</span>
+        <span class="float-heart fh-5">♥</span>
+      </div>
+
+      <div class="container special-grid">
+        <div class="special-visuals reveal" data-reveal="fade-up">
+          <div class="photo-frame photo-frame--primary">
+            <img
+              src="https://images.unsplash.com/photo-1519211696324-de51ecf0bab5?auto=format&fit=crop&w=1200&q=85"
+              data-fallback="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=85"
+              alt="Romantic golden hour couple sharing an affectionate moment"
+              class="ken-burns-img"
+            />
+            <div class="photo-gloss" aria-hidden="true"></div>
+          </div>
+
+          <div class="photo-frame photo-frame--secondary">
+            <img
+              src="https://images.unsplash.com/photo-1602615576820-ea14cf3e476a?auto=format&fit=crop&w=900&q=85"
+              data-fallback="https://images.unsplash.com/photo-1658532190151-79610edf89fa?auto=format&fit=crop&w=900&q=85"
+              alt="Delicate romantic roses glowing in soft daylight"
+              class="ken-burns-img ken-burns-img--slow"
+            />
+          </div>
+
+          <div class="photo-badge glass-pill" aria-hidden="true">
+            <span class="badge-heart">❤️</span>
+            <span>Every day, I choose you</span>
+          </div>
+        </div>
+
+        <div class="special-copy">
+          <p class="section-eyebrow reveal" data-reveal="fade-up">Chapter I · My Favourite Person</p>
+          <h2 id="heading-special" class="section-title reveal" data-reveal="fade-up" data-delay="100">
+            Do You Know How Special You Are?
+          </h2>
+
+          <div class="divider-heart reveal" data-reveal="fade-up" data-delay="150" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span></span>
+          </div>
+
+          <div class="special-paragraphs">
+            <p class="story-p reveal" data-reveal="fade-up" data-delay="220">
+              Kashish, I don't know how to explain what you mean to me. But one thing I know for sure: having you in my life is one of the most beautiful blessings I could ever ask for.
+            </p>
+            <p class="story-p reveal" data-reveal="fade-up" data-delay="340">
+              You make ordinary moments special. Your smile makes my difficult days better. Your happiness means more to me than you can imagine.
+            </p>
+            <p class="story-p story-p--emphasis reveal" data-reveal="fade-up" data-delay="460">
+              You are not just someone I love. You are someone I want to keep choosing, every single day.
+            </p>
+          </div>
+
+          <div class="special-footer reveal" data-reveal="fade-up" data-delay="560">
+            <a href="#reasons" class="btn-soft-link">
+              Continue Reading
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION – REASONS WHY I LOVE YOU -->
+    <section id="reasons" class="section-reasons" aria-labelledby="heading-reasons">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-eyebrow reveal" data-reveal="fade-up">Chapter II · From My Heart</p>
+          <h2 id="heading-reasons" class="section-title reveal" data-reveal="fade-up" data-delay="100">
+            1000 Reasons To Love You, But Let Me Start With Six...
+          </h2>
+          <p class="section-lead reveal" data-reveal="fade-up" data-delay="180">
+            Tap each glowing heart card to open a piece of what my heart holds for you.
+          </p>
+
+          <div class="reasons-toolbar reveal" data-reveal="fade-up" data-delay="240">
+            <span id="reasons-counter" class="reasons-counter" aria-live="polite">
+              0 of 6 reasons revealed
+            </span>
+            <button id="reveal-all-reasons" class="btn-ghost-sm" type="button">
+              Reveal all six ✨
+            </button>
+          </div>
+        </div>
+
+        <div class="reasons-grid">
+          <button
+            class="reason-card glass-card reveal"
+            type="button"
+            data-reveal="fade-up"
+            data-delay="100"
+            data-reason="1"
+            aria-expanded="false"
+          >
+            <div class="reason-card-inner">
+              <div class="reason-top">
+                <span class="reason-num">01</span>
+                <span class="reason-heart-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+              <div class="reason-closed-state">
+                <span class="reason-prompt">Reason One</span>
+                <span class="reason-tap">Tap to reveal ❤️</span>
+              </div>
+              <div class="reason-open-state">
+                <h3 class="reason-title">Your beautiful smile.</h3>
+                <p class="reason-note">
+                  It softens the whole world around me and brings instant peace to my heart.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            class="reason-card glass-card reveal"
+            type="button"
+            data-reveal="fade-up"
+            data-delay="180"
+            data-reason="2"
+            aria-expanded="false"
+          >
+            <div class="reason-card-inner">
+              <div class="reason-top">
+                <span class="reason-num">02</span>
+                <span class="reason-heart-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+              <div class="reason-closed-state">
+                <span class="reason-prompt">Reason Two</span>
+                <span class="reason-tap">Tap to reveal ❤️</span>
+              </div>
+              <div class="reason-open-state">
+                <h3 class="reason-title">The happiness you bring into my life.</h3>
+                <p class="reason-note">
+                  Simply knowing you are in my world makes every day brighter and worth celebrating.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            class="reason-card glass-card reveal"
+            type="button"
+            data-reveal="fade-up"
+            data-delay="260"
+            data-reason="3"
+            aria-expanded="false"
+          >
+            <div class="reason-card-inner">
+              <div class="reason-top">
+                <span class="reason-num">03</span>
+                <span class="reason-heart-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+              <div class="reason-closed-state">
+                <span class="reason-prompt">Reason Three</span>
+                <span class="reason-tap">Tap to reveal ❤️</span>
+              </div>
+              <div class="reason-open-state">
+                <h3 class="reason-title">The way you make ordinary moments unforgettable.</h3>
+                <p class="reason-note">
+                  Even quiet conversations and small pauses turn into memories I never want to forget.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            class="reason-card glass-card reveal"
+            type="button"
+            data-reveal="fade-up"
+            data-delay="340"
+            data-reason="4"
+            aria-expanded="false"
+          >
+            <div class="reason-card-inner">
+              <div class="reason-top">
+                <span class="reason-num">04</span>
+                <span class="reason-heart-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+              <div class="reason-closed-state">
+                <span class="reason-prompt">Reason Four</span>
+                <span class="reason-tap">Tap to reveal ❤️</span>
+              </div>
+              <div class="reason-open-state">
+                <h3 class="reason-title">Your presence that makes everything feel better.</h3>
+                <p class="reason-note">
+                  Wherever you are, noise turns into calm and every worry feels lighter.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            class="reason-card glass-card reveal"
+            type="button"
+            data-reveal="fade-up"
+            data-delay="420"
+            data-reason="5"
+            aria-expanded="false"
+          >
+            <div class="reason-card-inner">
+              <div class="reason-top">
+                <span class="reason-num">05</span>
+                <span class="reason-heart-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+              <div class="reason-closed-state">
+                <span class="reason-prompt">Reason Five</span>
+                <span class="reason-tap">Tap to reveal ❤️</span>
+              </div>
+              <div class="reason-open-state">
+                <h3 class="reason-title">The little things you do that mean so much.</h3>
+                <p class="reason-note">
+                  Every small gesture, kind word, and thoughtful detail stays etched in my heart.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            class="reason-card glass-card reveal"
+            type="button"
+            data-reveal="fade-up"
+            data-delay="500"
+            data-reason="6"
+            aria-expanded="false"
+          >
+            <div class="reason-card-inner">
+              <div class="reason-top">
+                <span class="reason-num">06</span>
+                <span class="reason-heart-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+              <div class="reason-closed-state">
+                <span class="reason-prompt">Reason Six</span>
+                <span class="reason-tap">Tap to reveal ❤️</span>
+              </div>
+              <div class="reason-open-state">
+                <h3 class="reason-title">Because you are YOU.</h3>
+                <p class="reason-note">
+                  Your warmth, your soul, your heart — everything that makes you uniquely Kashish.
+                </p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION – ROMANTIC SHAYARI -->
+    <section id="shayari" class="section-shayari" aria-labelledby="heading-shayari">
+      <div class="shayari-backdrop" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1578439231583-9eca0a363860?auto=format&fit=crop&w=1800&q=85"
+          data-fallback="https://images.unsplash.com/photo-1602615576820-ea14cf3e476a?auto=format&fit=crop&w=1800&q=85"
+          alt=""
+          loading="lazy"
+          class="shayari-bg-img"
+        />
+        <div class="shayari-scrim"></div>
+      </div>
+
+      <div class="container shayari-container">
+        <div class="section-header centered section-header--light">
+          <p class="section-eyebrow reveal" data-reveal="fade-up">Chapter III · Dil Ki Baat</p>
+          <h2 id="heading-shayari" class="section-title reveal" data-reveal="fade-up" data-delay="100">
+            Poetry My Heart Whispers For You
+          </h2>
+          <p class="section-lead reveal" data-reveal="fade-up" data-delay="180">
+            Every couplet glows into view line by line, written with Kashish in every heartbeat.
+          </p>
+        </div>
+
+        <div class="shayari-stack">
+          <!-- Shayari 1 -->
+          <article class="shayari-card reveal" data-reveal="shayari">
+            <div class="shayari-ornament" aria-hidden="true">❦</div>
+            <blockquote class="shayari-verse">
+              <span class="shayari-line">Na chaand ki khwahish hai,</span>
+              <span class="shayari-line">Na sitaaron ki farmaish hai,</span>
+              <span class="shayari-line">Bas ek hi dua hai meri,</span>
+              <span class="shayari-line">Har janam mein Kashish tumhari hi chahat hai. ❤️</span>
+            </blockquote>
+            <button class="shayari-replay" type="button" aria-label="Replay verse animation">
+              Replay verse ✦
+            </button>
+          </article>
+
+          <!-- Shayari 2 -->
+          <article class="shayari-card reveal" data-reveal="shayari">
+            <div class="shayari-ornament" aria-hidden="true">❦</div>
+            <blockquote class="shayari-verse">
+              <span class="shayari-line">Har subah teri muskurahat se roshan ho,</span>
+              <span class="shayari-line">Har shaam tere naam se khoobsurat ho,</span>
+              <span class="shayari-line">Zindagi chahe jitne bhi mod le,</span>
+              <span class="shayari-line">Meri har manzil tere saath ho.</span>
+            </blockquote>
+            <button class="shayari-replay" type="button" aria-label="Replay verse animation">
+              Replay verse ✦
+            </button>
+          </article>
+
+          <!-- Shayari 3 -->
+          <article class="shayari-card reveal" data-reveal="shayari">
+            <div class="shayari-ornament" aria-hidden="true">❦</div>
+            <blockquote class="shayari-verse">
+              <span class="shayari-line">Alfaaz kam pad jaate hain tujhe bayan karne mein,</span>
+              <span class="shayari-line">Dil har roz kuch naya likhta hai tere liye,</span>
+              <span class="shayari-line">Tu sirf meri mohabbat nahi Kashish,</span>
+              <span class="shayari-line">Meri har khushi ki wajah hai.</span>
+            </blockquote>
+            <button class="shayari-replay" type="button" aria-label="Replay verse animation">
+              Replay verse ✦
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION – A LETTER FROM MY HEART -->
+    <section id="letter" class="section-letter" aria-labelledby="heading-letter">
+      <div class="container letter-wrapper">
+        <div class="section-header centered">
+          <p class="section-eyebrow reveal" data-reveal="fade-up">Chapter IV · A Letter From My Heart</p>
+          <h2 id="heading-letter" class="section-title reveal" data-reveal="fade-up" data-delay="100">
+            Something I Have Always Wanted To Tell You...
+          </h2>
+        </div>
+
+        <article class="letter-paper">
+          <!-- Pressed Rose Filigree Corner Accent -->
+          <svg class="letter-rose-mark" viewBox="0 0 120 120" aria-hidden="true">
+            <g fill="none" stroke="rgba(168, 74, 102, 0.25)" stroke-width="1.2">
+              <path d="M60 105 C60 80, 62 58, 70 40" />
+              <path d="M62 78 C46 72, 42 60, 56 64" />
+              <path d="M64 64 C80 58, 86 46, 70 50" />
+              <circle cx="72" cy="34" r="14" />
+              <path d="M63 30 C68 20, 82 22, 80 35 C78 44, 65 44, 63 34" />
+              <path d="M68 32 C71 27, 76 28, 75 34 C74 38, 69 38, 68 33" />
+            </g>
+          </svg>
+
+          <div class="letter-header-bar">
+            <span class="letter-salutation">My Dearest Kashish,</span>
+            <button id="letter-spotlight-btn" class="letter-mode-btn" type="button" aria-pressed="false">
+              Focus reading ✨
+            </button>
+          </div>
+
+          <div class="letter-body" id="letter-body">
+            <p class="letter-p reveal" data-reveal="fade-up">
+              I may not always be perfect. Sometimes I might make mistakes, sometimes I might fail to express what I feel, and sometimes I might not do everything right.
+            </p>
+            <p class="letter-p reveal" data-reveal="fade-up">
+              But please know that my feelings for you are genuine.
+            </p>
+            <p class="letter-p reveal" data-reveal="fade-up">
+              I am sorry for the moments when I couldn't make you feel as special as you deserve.
+            </p>
+            <p class="letter-p reveal" data-reveal="fade-up">
+              I promise to make more efforts, understand you better, listen to you, support your dreams and do my best to make you happy.
+            </p>
+            <p class="letter-p letter-p--highlighted reveal" data-reveal="fade-up">
+              I don't want to promise you a perfect life. I want to promise you a genuine effort, honest love, respect, loyalty and a heart that keeps choosing you.
+            </p>
+            <p class="letter-p reveal" data-reveal="fade-up">
+              You are one of the biggest blessings in my life, Kashish.
+            </p>
+            <p class="letter-p reveal" data-reveal="fade-up">
+              I want to create beautiful memories with you, laugh with you, grow with you and stand beside you through every chapter of life.
+            </p>
+            <p class="letter-p reveal" data-reveal="fade-up">
+              I don't just want to say I love you. I want my actions to make you feel it.
+            </p>
+            <p class="letter-p letter-p--closing reveal" data-reveal="fade-up">
+              Forever yours. ❤️
+            </p>
+          </div>
+
+          <footer class="letter-signature reveal" data-reveal="fade-up">
+            <p class="signature-script">With all my love, Yours ❤️</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. SECTION – OUR FUTURE TOGETHER -->
+    <section id="future" class="section-future" aria-labelledby="heading-future">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-eyebrow reveal" data-reveal="fade-up">Chapter V · Tomorrow &amp; Always</p>
+          <h2 id="heading-future" class="section-title reveal" data-reveal="fade-up" data-delay="100">
+            Imagine A Little Future With Me...
+          </h2>
+        </div>
+
+        <!-- 5 Cinematic Future Scenes -->
+        <div class="future-gallery">
+          <figure class="future-scene future-scene--wide reveal" data-reveal="fade-up" data-delay="80">
+            <img
+              src="https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&fit=crop&w=1200&q=85"
+              data-fallback="https://images.unsplash.com/photo-1473073957860-e6eb51b91b47?auto=format&fit=crop&w=1200&q=85"
+              alt="A couple holding hands closely together"
+              loading="lazy"
+            />
+            <figcaption class="scene-caption">
+              <span class="scene-tag">Holding Hands</span>
+              <span class="scene-sub">Always having mine in yours</span>
+            </figcaption>
+          </figure>
+
+          <figure class="future-scene reveal" data-reveal="fade-up" data-delay="160">
+            <img
+              src="https://images.unsplash.com/photo-1757665727480-bd6778412283?auto=format&fit=crop&w=1000&q=85"
+              data-fallback="https://images.unsplash.com/photo-1756804437161-80a8a94bad58?auto=format&fit=crop&w=1000&q=85"
+              alt="Romantic pink and golden sunset glowing over the horizon"
+              loading="lazy"
+            />
+            <figcaption class="scene-caption">
+              <span class="scene-tag">Romantic Sunsets</span>
+              <span class="scene-sub">Chasing golden skies together</span>
+            </figcaption>
+          </figure>
+
+          <figure class="future-scene reveal" data-reveal="fade-up" data-delay="240">
+            <img
+              src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=1000&q=85"
+              data-fallback="https://images.unsplash.com/photo-1516585427167-9f4af9627e6c?auto=format&fit=crop&w=1000&q=85"
+              alt="A couple walking together along the shore"
+              loading="lazy"
+            />
+            <figcaption class="scene-caption">
+              <span class="scene-tag">Walking Together</span>
+              <span class="scene-sub">Side by side on every road</span>
+            </figcaption>
+          </figure>
+
+          <figure class="future-scene reveal" data-reveal="fade-up" data-delay="320">
+            <img
+              src="https://images.unsplash.com/photo-1534074398787-b8c0576baf73?auto=format&fit=crop&w=1000&q=85"
+              data-fallback="https://images.unsplash.com/photo-1557229678-7a6b79e7ad2c?auto=format&fit=crop&w=1000&q=85"
+              alt="A couple watching stars beneath a starry night sky"
+              loading="lazy"
+            />
+            <figcaption class="scene-caption">
+              <span class="scene-tag">Watching Stars</span>
+              <span class="scene-sub">Quiet nights under endless skies</span>
+            </figcaption>
+          </figure>
+
+          <figure class="future-scene reveal" data-reveal="fade-up" data-delay="400">
+            <img
+              src="https://images.unsplash.com/photo-1658532190151-79610edf89fa?auto=format&fit=crop&w=1000&q=85"
+              data-fallback="https://images.unsplash.com/photo-1602615576820-ea14cf3e476a?auto=format&fit=crop&w=1000&q=85"
+              alt="Beautiful blooming pink and cream flowers"
+              loading="lazy"
+            />
+            <figcaption class="scene-caption">
+              <span class="scene-tag">Beautiful Flowers</span>
+              <span class="scene-sub">Surprises just to see you smile</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Animated Future Lines -->
+        <div class="future-lines" aria-label="Promises for our future">
+          <p class="future-line reveal" data-reveal="fade-up" data-delay="100">More smiles together.</p>
+          <p class="future-line reveal" data-reveal="fade-up" data-delay="200">More silly conversations.</p>
+          <p class="future-line reveal" data-reveal="fade-up" data-delay="300">More unforgettable memories.</p>
+          <p class="future-line reveal" data-reveal="fade-up" data-delay="400">More adventures.</p>
+          <p class="future-line reveal" data-reveal="fade-up" data-delay="500">More reasons to celebrate.</p>
+          <p class="future-line future-line--finale reveal" data-reveal="fade-up" data-delay="620">
+            And a lifetime of choosing each other.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. THE GRAND PROPOSAL – MOST IMPORTANT SECTION -->
+    <section id="proposal" class="section-proposal" aria-labelledby="heading-proposal">
+      <!-- Dreamy Romantic Garden with Fairy Lights, Red Roses & Cinematic Lighting -->
+      <div class="proposal-backdrop" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85"
+          data-fallback="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1800&q=85"
+          alt=""
+          loading="lazy"
+          class="proposal-bg-img"
+        />
+        <div class="proposal-scrim"></div>
+        <div class="proposal-spotlight"></div>
+
+        <!-- Twinkling Fairy Lights Garland -->
+        <div class="fairy-garland">
+          <span class="fairy-bulb" style="--x:6%; --y:14%; --d:0s;"></span>
+          <span class="fairy-bulb" style="--x:14%; --y:18%; --d:0.5s;"></span>
+          <span class="fairy-bulb" style="--x:23%; --y:12%; --d:1.1s;"></span>
+          <span class="fairy-bulb" style="--x:34%; --y:16%; --d:0.3s;"></span>
+          <span class="fairy-bulb" style="--x:45%; --y:11%; --d:0.8s;"></span>
+          <span class="fairy-bulb" style="--x:56%; --y:15%; --d:1.4s;"></span>
+          <span class="fairy-bulb" style="--x:67%; --y:12%; --d:0.2s;"></span>
+          <span class="fairy-bulb" style="--x:78%; --y:17%; --d:0.9s;"></span>
+          <span class="fairy-bulb" style="--x:88%; --y:13%; --d:0.6s;"></span>
+          <span class="fairy-bulb" style="--x:94%; --y:19%; --d:1.2s;"></span>
+        </div>
+
+        <!-- Ambient Floating Garden Hearts -->
+        <div class="proposal-hearts">
+          <span class="p-heart p-heart--1">♥</span>
+          <span class="p-heart p-heart--2">♥</span>
+          <span class="p-heart p-heart--3">♥</span>
+          <span class="p-heart p-heart--4">♥</span>
+        </div>
+      </div>
+
+      <div class="container proposal-container">
+        <!-- Animated Rose Bouquet -->
+        <div class="bouquet-stage reveal" data-reveal="fade-up" aria-hidden="true">
+          <div class="bouquet-aura"></div>
+          <svg class="bouquet-svg" viewBox="0 0 340 350" role="img" aria-label="Animated bouquet of red and blush roses">
+            <defs>
+              <radialGradient id="roseCrimson" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#ff6b8b" />
+                <stop offset="48%" stop-color="#c91d46" />
+                <stop offset="100%" stop-color="#5e061b" />
+              </radialGradient>
+              <radialGradient id="roseVelvet" cx="38%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#ff8ba4" />
+                <stop offset="52%" stop-color="#d42b57" />
+                <stop offset="100%" stop-color="#700923" />
+              </radialGradient>
+              <radialGradient id="roseBlush" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#fff0f5" />
+                <stop offset="52%" stop-color="#f288aa" />
+                <stop offset="100%" stop-color="#9e2449" />
+              </radialGradient>
+              <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5fa375" />
+                <stop offset="100%" stop-color="#1d472f" />
+              </linearGradient>
+              <linearGradient id="wrapPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fffaf5" />
+                <stop offset="55%" stop-color="#f6dce4" />
+                <stop offset="100%" stop-color="#d9afc0" />
+              </linearGradient>
+              <linearGradient id="wrapInside" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e7c6d1" />
+                <stop offset="100%" stop-color="#b8899a" />
+              </linearGradient>
+              <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c99744" />
+                <stop offset="50%" stop-color="#ffebc2" />
+                <stop offset="100%" stop-color="#c4903d" />
+              </linearGradient>
+
+              <!-- Reusable Layered Botanical Rose Symbol (inherits fill from <use>) -->
+              <g id="layered-rose">
+                <!-- Outer 5 sculpted petals -->
+                <path d="M0,-34 C16,-34 26,-20 20,-4 C12,6 -12,6 -20,-4 C-26,-20 -16,-34 0,-34 Z" opacity="0.92" />
+                <path d="M32,-10 C34,6 22,20 4,16 C-6,10 -6,-10 4,-18 C20,-24 30,-20 32,-10 Z" opacity="0.88" />
+                <path d="M-32,-10 C-34,6 -22,20 -4,16 C6,10 6,-10 -4,-18 C-20,-24 -30,-20 -32,-10 Z" opacity="0.88" />
+                <path d="M22,26 C8,34 -8,32 -14,16 C-14,4 2,-4 16,2 C28,8 28,20 22,26 Z" opacity="0.95" />
+                <path d="M-22,26 C-8,34 8,32 14,16 C14,4 -2,-4 -16,2 C-28,8 -28,20 -22,26 Z" opacity="0.95" />
+                <!-- Petal shadow creases -->
+                <path d="M-22,-6 C-12,-24 14,-24 22,-6 C26,12 10,25 -10,22 C-24,18 -26,4 -22,-6 Z" fill="none" stroke="rgba(60, 2, 18, 0.45)" stroke-width="1.8" />
+                <!-- Mid spiral petals -->
+                <path d="M0,-20 C12,-20 19,-10 15,2 C10,12 -10,12 -15,2 C-19,-10 -12,-20 0,-20 Z" stroke="rgba(255, 224, 234, 0.5)" stroke-width="1.3" />
+                <path d="M-12,-2 C-8,-14 10,-14 13,-1 C14,9 2,14 -8,9 C-13,6 -14,2 -12,-2 Z" fill="rgba(255, 224, 234, 0.18)" stroke="rgba(255, 210, 225, 0.6)" stroke-width="1.2" />
+                <!-- Tight velvet heart bud -->
+                <path d="M-5,-3 C-1,-9 7,-7 7,0 C7,6 -2,8 -6,3 C-7,1 -7,-1 -5,-3 Z" fill="rgba(76, 4, 22, 0.72)" />
+                <path d="M-3,-2 C0,-5 4,-4 4,0 C4,3 -1,4 -3,1 Z" fill="rgba(255, 195, 212, 0.55)" />
+              </g>
+            </defs>
+
+            <!-- Soft Botanical Foliage -->
+            <g class="bouquet-leaves">
+              <path d="M102 152 C56 126, 44 82, 82 94 C104 102, 118 128, 122 156 Z" fill="url(#leafGrad)" />
+              <path d="M238 152 C284 126, 296 82, 258 94 C236 102, 222 128, 218 156 Z" fill="url(#leafGrad)" />
+              <path d="M76 184 C36 170, 32 132, 70 138 C94 142, 112 162, 116 184 Z" fill="url(#leafGrad)" opacity="0.92" />
+              <path d="M264 184 C304 170, 308 132, 270 138 C246 142, 228 162, 224 184 Z" fill="url(#leafGrad)" opacity="0.92" />
+              <path d="M170 102 C150 56, 170 30, 188 58 C194 74, 184 94, 170 102 Z" fill="url(#leafGrad)" />
+              <!-- Leaf veins -->
+              <path d="M72 104 Q94 124 114 148" fill="none" stroke="rgba(210, 245, 220, 0.35)" stroke-width="1.2" />
+              <path d="M268 104 Q246 124 226 148" fill="none" stroke="rgba(210, 245, 220, 0.35)" stroke-width="1.2" />
+            </g>
+
+            <!-- Back Ivory Silk Paper Flare -->
+            <path d="M84,168 Q170,132 256,168 L170,310 Z" fill="url(#wrapInside)" />
+
+            <!-- Delicate Baby's Breath Sprigs -->
+            <g fill="#fff6eb" opacity="0.92">
+              <circle cx="96" cy="108" r="3.2" />
+              <circle cx="88" cy="116" r="2.4" />
+              <circle cx="106" cy="102" r="2.2" />
+              <circle cx="244" cy="108" r="3.2" />
+              <circle cx="252" cy="116" r="2.4" />
+              <circle cx="234" cy="102" r="2.2" />
+              <circle cx="136" cy="84" r="2.8" />
+              <circle cx="204" cy="84" r="2.8" />
+              <circle cx="94" cy="164" r="2.8" />
+              <circle cx="246" cy="164" r="2.8" />
+            </g>
+
+            <!-- Stems peeking out below wrap -->
+            <g stroke="#28583b" stroke-width="5.5" stroke-linecap="round">
+              <line x1="162" y1="286" x2="152" y2="330" />
+              <line x1="170" y1="286" x2="170" y2="334" />
+              <line x1="178" y1="286" x2="188" y2="330" />
+            </g>
+
+            <!-- 7 Lush Layered Roses (outer <g> anchors position; inner <g> sways) -->
+            <g transform="translate(110,128) scale(0.92)">
+              <g class="rose-bloom rose-sway-1">
+                <use href="#layered-rose" fill="url(#roseBlush)" />
+              </g>
+            </g>
+            <g transform="translate(230,128) scale(0.92)">
+              <g class="rose-bloom rose-sway-2">
+                <use href="#layered-rose" fill="url(#roseBlush)" />
+              </g>
+            </g>
+            <g transform="translate(170,98) scale(1.02)">
+              <g class="rose-bloom rose-sway-3">
+                <use href="#layered-rose" fill="url(#roseCrimson)" />
+              </g>
+            </g>
+            <g transform="translate(124,166) scale(0.98)">
+              <g class="rose-bloom rose-sway-2">
+                <use href="#layered-rose" fill="url(#roseVelvet)" />
+              </g>
+            </g>
+            <g transform="translate(216,166) scale(0.98)">
+              <g class="rose-bloom rose-sway-1">
+                <use href="#layered-rose" fill="url(#roseVelvet)" />
+              </g>
+            </g>
+            <g transform="translate(170,152) scale(1.14)">
+              <g class="rose-bloom rose-sway-3">
+                <use href="#layered-rose" fill="url(#roseCrimson)" />
+              </g>
+            </g>
+            <g transform="translate(170,192) scale(0.86)">
+              <g class="rose-bloom rose-sway-1">
+                <use href="#layered-rose" fill="url(#roseBlush)" />
+              </g>
+            </g>
+
+            <!-- Front Silk Wrap Fold -->
+            <path d="M88,184 Q170,226 252,184 L170,310 Z" fill="url(#wrapPaper)" />
+            <path d="M88,184 Q170,226 252,184" fill="none" stroke="#e8c78e" stroke-width="2" />
+
+            <!-- Champagne Gold Ribbon Bow -->
+            <g transform="translate(170,250)">
+              <path d="M-4,-4 C-34,-22 -44,9 -8,6 Z" fill="url(#goldRibbon)" />
+              <path d="M4,-4 C34,-22 44,9 8,6 Z" fill="url(#goldRibbon)" />
+              <path d="M-5,4 L-24,44 L-11,38 L-2,6 Z" fill="url(#goldRibbon)" />
+              <path d="M5,4 L24,44 L11,38 L2,6 Z" fill="url(#goldRibbon)" />
+              <circle r="7.5" fill="#ffebc2" stroke="#c4903d" stroke-width="1.5" />
+            </g>
+
+            <!-- Golden Sparkle Dots -->
+            <g fill="#ffefc9">
+              <circle class="sparkle-dot" cx="76" cy="112" r="2.6" />
+              <circle class="sparkle-dot" cx="264" cy="110" r="2.6" />
+              <circle class="sparkle-dot" cx="170" cy="44" r="3" />
+              <circle class="sparkle-dot" cx="102" cy="202" r="2.2" />
+              <circle class="sparkle-dot" cx="238" cy="202" r="2.2" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="proposal-text-flow">
+          <p class="proposal-name reveal" data-reveal="fade-up">Kashish...</p>
+          <p class="proposal-line reveal" data-reveal="fade-up" data-delay="120">
+            After everything I have written, there is just one thing left to ask you.
+          </p>
+          <p class="proposal-line reveal" data-reveal="fade-up" data-delay="240">
+            You make my world more beautiful just by being in it.
+          </p>
+          <p class="proposal-line reveal" data-reveal="fade-up" data-delay="360">
+            I want to make you smile, support you, respect you, love you and keep making efforts for you.
+          </p>
+          <p class="proposal-line proposal-line--ask reveal" data-reveal="fade-up" data-delay="480">
+            Will you give me the chance to make you happy and create a beautiful story together?
+          </p>
+        </div>
+
+        <div class="proposal-question-box reveal" data-reveal="fade-up" data-delay="600">
+          <div class="question-ornament" aria-hidden="true">
+            <span></span><span>❤️</span><span></span>
+          </div>
+          <h2 id="heading-proposal" class="proposal-question">
+            KASHISH, WILL YOU BE MINE? ❤️
+          </h2>
+        </div>
+
+        <div class="proposal-actions reveal" data-reveal="fade-up" data-delay="720">
+          <button id="btn-yes" class="btn-yes" type="button">
+            YES! A MILLION TIMES YES! ❤️
+          </button>
+          <button id="btn-think" class="btn-think" type="button">
+            Let me think 💗
+          </button>
+        </div>
+
+        <!-- Gentle, Respectful "Let Me Think" Response Card -->
+        <div
+          id="think-response"
+          class="think-response glass-card"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <p class="think-message">
+            Take your time, my favourite person. Your happiness matters most to me. ❤️
+          </p>
+          <button id="think-close" class="btn-ghost-sm btn-ghost-sm--light" type="button">
+            Keep reading with me ✦
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="story-footer" class="story-footer" hidden>
+    <p>Crafted with all my heart for <strong>Kashish</strong> ❤️</p>
+  </footer>
+
+  <!-- =========================================================
+       9. YES CELEBRATION SCREEN
+       ========================================================= -->
+  <section
+    id="celebration-overlay"
+    class="celebration-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="celebration-heading"
+    hidden
+  >
+    <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+    <div class="celebration-content">
+      <div class="celebration-heart-wrap" aria-hidden="true">
+        <div class="celebration-halo"></div>
+        <svg class="celebration-heart-svg" viewBox="0 0 120 110">
+          <defs>
+            <radialGradient id="rubyHeart" cx="38%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#ff9ab3" />
+              <stop offset="45%" stop-color="#e8325f" />
+              <stop offset="100%" stop-color="#7c0c2a" />
+            </radialGradient>
+            <linearGradient id="heartGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0cc" />
+              <stop offset="50%" stop-color="#e8be74" />
+              <stop offset="100%" stop-color="#fff0cc" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M60 100 C60 100 10 68 10 34 C10 17 23 6 38 6 C48 6 56 12 60 20 C64 12 72 6 82 6 C97 6 110 17 110 34 C110 68 60 100 60 100 Z"
+            fill="url(#rubyHeart)"
+            stroke="url(#heartGold)"
+            stroke-width="2.5"
+          />
+          <path
+            d="M27 28 C29 19 38 16 44 19"
+            fill="none"
+            stroke="rgba(255,255,255,0.65)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <h2 id="celebration-heading" class="celebration-title">
+        YOU JUST MADE ME THE HAPPIEST PERSON ALIVE! ❤️
+      </h2>
+
+      <div class="celebration-messages">
+        <p>Kashish, this is the beginning of something beautiful.</p>
+        <p>Thank you for making my world brighter.</p>
+        <p class="celebration-closing">
+          Here's to us, our memories, our laughter and our forever. ❤️
+        </p>
+      </div>
+
+      <button id="btn-reread-letter" class="btn-reread" type="button">
+        Read My Love Letter Again 💌
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
